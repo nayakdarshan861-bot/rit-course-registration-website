@@ -1,21 +1,177 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Course Registration | Rajeev Institute of Technology, Hassan</title><meta name="description" content="Course Registration Portal - Rajeev Institute of Technology, Hassan"><link rel="stylesheet" href="css/style.css"></head><body><div id="site-header"></div><main><section class="hero small"><div class="wrap"><h1>Course Registration</h1><p>Fill in the form to reserve your seat.</p></div></section><section class="sec"><div class="wrap narrow"><div id="cfgWarn" class="msg err" hidden>Supabase is not configured yet. Edit config.js with your project URL and publishable key.</div>
-<div class="progress"><div class="steps"><span data-s="1">1 Student</span><span data-s="2">2 Course</span><span data-s="3">3 Additional</span></div><div class="bar"><i id="pbar"></i></div></div>
-<form id="regForm" novalidate><div id="formMsg" class="msg" hidden></div>
-<fieldset data-s="1"><legend>Student Information</legend><div class="fg">
-<label>Full Name<input name="full_name" required></label><label>USN<input name="usn" required placeholder="e.g. 4RI23CS001"></label>
-<label>Email Address<input name="email" type="email" required></label><label>Mobile Number<input name="mobile" inputmode="numeric" maxlength="10" required></label>
-<label>Date of Birth<input name="dob" type="date" required></label><label>Gender<select name="gender" required><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select></label>
-<label>Department<select name="department" required><option value="">Select</option><option>CSE</option><option>ISE</option><option>CSE (AI & ML)</option><option>ECE</option><option>EEE</option><option>Mechanical</option><option>Civil</option><option>Other</option></select></label>
-<label>Year of Study<select name="year_of_study" required><option value="">Select</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
-<label>Semester<select name="semester" required><option value="">Select</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label></div></fieldset>
-<fieldset data-s="2"><legend>Course Information</legend><div class="fg">
-<label>Select Course<select name="course_id" id="courseSelect" required><option value="">Select a course</option></select></label>
-<label>Course Mode<select name="course_mode" required><option value="">Select</option><option>Online</option><option>Offline</option></select></label>
-<label>Preferred Batch<select name="preferred_batch" required><option value="">Select</option><option>Morning (9 AM - 11 AM)</option><option>Afternoon (2 PM - 4 PM)</option><option>Evening (4 PM - 6 PM)</option><option>Weekend</option></select></label>
-<label>Previous Knowledge<select name="previous_knowledge" required><option value="">Select</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label></div></fieldset>
-<fieldset data-s="3"><legend>Additional Information</legend><div class="fg"><label class="full">Address<textarea name="address" rows="2" required></textarea></label>
-<label>District<input name="district" required></label><label>State<input name="state" required value="Karnataka"></label>
-<label>Guardian Name<input name="guardian_name" required></label><label>Guardian Contact Number<input name="guardian_contact" inputmode="numeric" maxlength="10" required></label></div>
-<label class="check"><input type="checkbox" name="agreed"> I confirm that the details provided are correct and I agree to follow the course rules.</label></fieldset>
-<button class="btn gold-b" id="submitBtn" type="submit"><span class="spin"></span><span class="lbl">Submit Registration</span></button></form>
-<div id="success" class="success" hidden><div class="tick">&#10003;</div><h2>Course registration successful!</h2><p>Your details have been submitted successfully.</p><a class="btn" href="courses.html">Browse More Courses</a></div></div></section></main><div id="site-footer"></div><script src="https://code.jquery.com/jquery-3.7.1.min.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script><script src="js/courses.js"></script><script src="js/main.js"></script><script src="js/registration.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Course Registration | Rajeev Institute of Technology, Hassan</title>
+<meta name="description" content="Course Registration Portal - Rajeev Institute of Technology, Hassan">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div id="site-header"></div>
+
+<main>
+<section class="hero small">
+<div class="wrap">
+<h1>Course Registration</h1>
+<p>Fill in the form to reserve your seat.</p>
+</div>
+</section>
+
+<section class="sec">
+<div class="wrap narrow">
+
+<div id="cfgWarn" class="msg err" hidden>
+Supabase is not configured yet. Edit config.js with your project URL and publishable key.
+</div>
+
+<div class="progress">
+<div class="steps">
+<span data-s="1">1 Student</span>
+<span data-s="2">2 Course</span>
+<span data-s="3">3 Additional</span>
+</div>
+<div class="bar"><i id="pbar"></i></div>
+</div>
+
+<form id="regForm" novalidate>
+<div id="formMsg" class="msg" hidden></div>
+
+<fieldset data-s="1">
+<legend>Student Information</legend>
+<div class="fg">
+
+<label>Full Name<input name="full_name" required></label>
+<label>USN<input name="usn" required placeholder="e.g. 4RI23CS001"></label>
+
+<label>Email Address<input name="email" type="email" required></label>
+<label>Mobile Number<input name="mobile" inputmode="numeric" maxlength="10" required></label>
+
+<label>Date of Birth<input name="dob" type="date" required></label>
+<label>Gender<select name="gender" required>
+<option value="">Select</option>
+<option>Male</option>
+<option>Female</option>
+<option>Other</option>
+</select></label>
+
+<label>Department<select name="department" required>
+<option value="">Select</option>
+<option>CSE</option>
+<option>ISE</option>
+<option>CSE (AI & ML)</option>
+<option>ECE</option>
+<option>EEE</option>
+<option>Mechanical</option>
+<option>Civil</option>
+<option>Other</option>
+</select></label>
+
+<label>Year of Study<select name="year_of_study" required>
+<option value="">Select</option>
+<option>1</option>
+<option>2</option>
+<option>3</option>
+<option>4</option>
+</select></label>
+
+<label>Semester<select name="semester" required>
+<option value="">Select</option>
+<option>1</option>
+<option>2</option>
+<option>3</option>
+<option>4</option>
+<option>5</option>
+<option>6</option>
+<option>7</option>
+<option>8</option>
+</select></label>
+
+</div>
+</fieldset>
+
+<fieldset data-s="2">
+<legend>Course Information</legend>
+<div class="fg">
+
+<label>Select Course<select name="course_id" id="courseSelect" required>
+<option value="">Select a course</option>
+</select></label>
+
+<label>Course Mode<select name="course_mode" required>
+<option value="">Select</option>
+<option>Online</option>
+<option>Offline</option>
+</select></label>
+
+<label>Preferred Batch<select name="preferred_batch" required>
+<option value="">Select</option>
+<option>Morning (9 AM - 11 AM)</option>
+<option>Afternoon (2 PM - 4 PM)</option>
+<option>Evening (4 PM - 6 PM)</option>
+<option>Weekend</option>
+</select></label>
+
+<label>Previous Knowledge<select name="previous_knowledge" required>
+<option value="">Select</option>
+<option>Beginner</option>
+<option>Intermediate</option>
+<option>Advanced</option>
+</select></label>
+
+</div>
+</fieldset>
+
+<fieldset data-s="3">
+<legend>Additional Information</legend>
+
+<div class="fg">
+
+<label class="full">Address<textarea name="address" rows="2" required></textarea></label>
+
+<label>District<input name="district" required></label>
+<label>State<input name="state" required value="Karnataka"></label>
+
+<label>Guardian Name<input name="guardian_name" required></label>
+<label>Guardian Contact Number<input name="guardian_contact" inputmode="numeric" maxlength="10" required></label>
+
+</div>
+
+<label class="check">
+<input type="checkbox" name="agreed" required>
+I confirm that the details provided are correct and I agree to follow the course rules.
+</label>
+
+</fieldset>
+
+<button class="btn gold-b" id="submitBtn" type="submit">
+<span class="spin"></span>
+<span class="lbl">Submit Registration</span>
+</button>
+
+</form>
+
+<div id="success" class="success" hidden>
+<div class="tick">&#10003;</div>
+<h2>Course registration successful!</h2>
+<p>Your details have been submitted successfully.</p>
+<a class="btn" href="courses.html">Browse More Courses</a>
+</div>
+
+</div>
+</section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="courses.js"></script>
+<script src="main.js"></script>
+<script src="registration.js"></script>
+
+</body>
+</html>
