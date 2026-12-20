@@ -1,10 +1,15 @@
+
 $(function () {
-  if (!window.sb) {
-    $("#adminGate, #loginMsg").text("Supabase configuration is missing.").show();
+  "use strict";
+
+  var client = window.sb || null;
+  var rows = [];
+
+  if (!client) {
+    $("#adminGate").text("Supabase configuration is missing.").show();
+    $("#loginMsg").text("Supabase configuration is missing.").show();
     return;
   }
-
-  var rows = [];
 
   function esc(value) {
     return $("<div>").text(value == null ? "" : value).html();
@@ -15,7 +20,12 @@ $(function () {
   }
 
   function checkAdmin() {
-    sb.auth.getSession().then(function (result) {
+    client.auth.getSession().then(function (result) {
+      if (result.error) {
+        $("#adminGate").text("Unable to verify your login.");
+        return;
+      }
+
       var session = result.data.session;
 
       if (!session) {
@@ -23,14 +33,14 @@ $(function () {
         return;
       }
 
-      sb.from("admin_users")
+      client.from("admin_users")
         .select("user_id")
         .eq("user_id", session.user.id)
         .maybeSingle()
         .then(function (adminResult) {
           if (adminResult.error || !adminResult.data) {
             $("#adminGate").text("You are not authorized to access this page.");
-            sb.auth.signOut();
+            client.auth.signOut();
             return;
           }
 
@@ -38,28 +48,30 @@ $(function () {
             loadStudents();
           }
         });
+    }).catch(function () {
+      $("#adminGate").text("Unable to verify administrator access.");
     });
   }
 
   function loadStudents() {
-    $("#adminGate").text("Loading student registrations...");
+    $("#adminGate").text("Loading student registrations...").show();
 
-    sb.from("course_registrations")
+    client.from("course_registrations")
       .select("full_name,usn,department,semester,course_id,course_mode,registered_at,registration_status")
       .order("registered_at", { ascending: false })
       .then(function (result) {
         if (result.error) {
-          $("#adminGate").text("Error: " + result.error.message);
+          $("#adminGate").text("Unable to load registrations. Check admin permissions.");
           return;
         }
 
         rows = result.data || [];
 
-        sb.from("courses")
+        return client.from("courses")
           .select("id,course_name")
           .then(function (courseResult) {
             if (courseResult.error) {
-              $("#adminGate").text("Course error: " + courseResult.error.message);
+              $("#adminGate").text("Unable to load course names.");
               return;
             }
 
@@ -84,6 +96,8 @@ $(function () {
             $("#adminArea").prop("hidden", false);
             draw();
           });
+      }).catch(function () {
+        $("#adminGate").text("Connection error while loading registrations.");
       });
   }
 
@@ -130,26 +144,27 @@ $(function () {
     var password = $(this).find('[name="password"]').val();
 
     $("#loginBtn").prop("disabled", true);
+    $("#loginMsg").prop("hidden", true);
 
-    sb.auth.signInWithPassword({
+    client.auth.signInWithPassword({
       email: email,
       password: password
     }).then(function (result) {
       if (result.error) {
-        showMessage(result.error.message);
+        showMessage("Login failed. Check your email and password.");
         $("#loginBtn").prop("disabled", false);
         return;
       }
 
       var user = result.data.user;
 
-      return sb.from("admin_users")
+      return client.from("admin_users")
         .select("user_id")
         .eq("user_id", user.id)
         .maybeSingle()
         .then(function (adminResult) {
           if (adminResult.error || !adminResult.data) {
-            sb.auth.signOut();
+            client.auth.signOut();
             showMessage("This account is not authorized as an administrator.");
             $("#loginBtn").prop("disabled", false);
             return;
@@ -165,11 +180,12 @@ $(function () {
 
   // Logout
   $("#logoutBtn, #logoutBtn2").on("click", function () {
-    sb.auth.signOut().then(function () {
+    client.auth.signOut().then(function () {
       window.location.href = "admin-login.html";
     });
   });
 
+  // Search and course filter
   $("#stuSearch").on("input", draw);
   $("#stuCourse").on("change", draw);
 
@@ -178,8 +194,8 @@ $(function () {
   }
 
   if ($("#loginForm").length) {
-    sb.auth.getSession().then(function (result) {
-      if (result.data.session) {
+    client.auth.getSession().then(function (result) {
+      if (result.data && result.data.session) {
         $("#logoutBtn2").prop("hidden", false);
       }
     });
