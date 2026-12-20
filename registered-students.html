@@ -3,65 +3,47 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Registered Students | Rajeev Institute of Technology, Hassan</title>
-<meta name="description" content="Course Registration Portal - Rajeev Institute of Technology, Hassan">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <div id="site-header"></div>
 
-<main>
+<main class="wrap">
 <section class="hero small">
-<div class="wrap">
 <h1>Registered Students</h1>
-<p>Student course registration records.</p>
-</div>
+<p>View course registration details.</p>
 </section>
 
-<section class="sec">
-<div class="wrap">
-
-<div id="adminGate" class="msg">
-Loading registered students...
-</div>
+<section class="section">
+<div id="adminGate">Loading registered students...</div>
 
 <div id="adminArea" hidden>
-<div class="toolbar">
-<input type="search" id="stuSearch" placeholder="Search by name, USN or course...">
+<input type="search" id="stuSearch" placeholder="Search by name or USN">
 
 <select id="stuCourse">
-<option value="">All courses</option>
+<option value="">All Courses</option>
 </select>
 
-<span class="count" id="stuCount"></span>
-</div>
+<p id="stuCount"></p>
 
-<div class="tw">
-<table class="rt">
+<div class="table-wrap">
+<table>
 <thead>
 <tr>
-<th>#</th>
-<th>Name</th>
-<th>USN</th>
-<th>Department</th>
-<th>Sem</th>
-<th>Course</th>
-<th>Mode</th>
-<th>Date</th>
-<th>Status</th>
+<th>No.</th><th>Name</th><th>USN</th>
+<th>Department</th><th>Semester</th>
+<th>Course</th><th>Mode</th>
+<th>Date</th><th>Status</th>
 </tr>
 </thead>
 <tbody id="stuBody"></tbody>
 </table>
 </div>
 
-<p class="empty" id="noStu" hidden>
-No registrations found.
-</p>
-</div>
-
+<p id="noStu" hidden>No registered students found.</p>
 </div>
 </section>
 </main>
@@ -71,7 +53,6 @@ No registrations found.
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
-<script src="courses.js"></script>
 <script src="main.js"></script>
 <script src="admin.js"></script>
 
