@@ -3,8 +3,6 @@
   "use strict";
 
   var page = location.pathname.split("/").pop() || "index.html";
-
-  // Use the Supabase client created in config.js
   var sb = window.sb || null;
 
   var L = [
@@ -13,8 +11,7 @@
     ["courses.html", "Courses"],
     ["registration.html", "Register"],
     ["registered-students.html", "Students"],
-    ["contact.html", "Contact"],
-    ["admin-login.html", "Admin"]
+    ["contact.html", "Contact"]
   ];
 
   window.esc = function (s) {
@@ -51,7 +48,6 @@
 
   $(function () {
 
-    // Header
     $("#site-header").replaceWith(
       '<header class="nav">' +
         '<div class="wrap nav-in">' +
@@ -67,8 +63,7 @@
           '<nav class="menu">' +
             L.map(function (l) {
               return '<a href="' + l[0] + '" class="' +
-                (l[0] === page ? "active " : "") +
-                (l[0] === "admin-login.html" ? "admin" : "") +
+                (l[0] === page ? "active" : "") +
                 '">' + l[1] + '</a>';
             }).join("") +
           '</nav>' +
@@ -76,7 +71,6 @@
       '</header>'
     );
 
-    // Footer
     $("#site-footer").replaceWith(
       '<footer class="foot">' +
         '<div class="wrap foot-g">' +
@@ -86,7 +80,7 @@
           '</div>' +
           '<div>' +
             '<h4>Quick Links</h4>' +
-            L.slice(0, 6).map(function (l) {
+            L.map(function (l) {
               return '<a href="' + l[0] + '">' + l[1] + '</a>';
             }).join("") +
           '</div>' +
@@ -104,7 +98,6 @@
       '</footer>'
     );
 
-    // Mobile navigation
     $(".burger").on("click", function () {
       var open = $(this).toggleClass("open").hasClass("open");
       $(".menu").toggleClass("open", open);
@@ -117,7 +110,6 @@
       $(".burger").attr("aria-expanded", "false");
     });
 
-    // Contact form
     $("#contactForm").on("submit", function (e) {
       e.preventDefault();
 
