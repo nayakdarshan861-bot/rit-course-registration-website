@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,17 +8,15 @@
 <meta name="description" content="Course Registration Portal - Rajeev Institute of Technology, Hassan">
 <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
 <div id="site-header"></div>
 
 <main>
-
 <section class="hero small">
 <div class="wrap">
 <h1>Registered Students</h1>
-<p>Administrator access only.</p>
+<p>Student course registration records.</p>
 </div>
 </section>
 
@@ -25,11 +24,10 @@
 <div class="wrap">
 
 <div id="adminGate" class="msg">
-Checking administrator access...
+Loading registered students...
 </div>
 
 <div id="adminArea" hidden>
-
 <div class="toolbar">
 <input type="search" id="stuSearch" placeholder="Search by name, USN or course...">
 
@@ -38,8 +36,6 @@ Checking administrator access...
 </select>
 
 <span class="count" id="stuCount"></span>
-
-<button class="btn small" id="logoutBtn">Logout</button>
 </div>
 
 <div class="tw">
@@ -64,11 +60,10 @@ Checking administrator access...
 <p class="empty" id="noStu" hidden>
 No registrations found.
 </p>
-
 </div>
+
 </div>
 </section>
-
 </main>
 
 <div id="site-footer"></div>
