@@ -58,3 +58,42 @@ input,select,textarea{font:inherit;padding:10px 12px;border:2px solid #cfe0f5;bo
 @media(max-width:800px){.rt thead{display:none}.rt,.rt tbody,.rt tr,.rt td{display:block;width:100%}.rt tr{margin-bottom:12px;border:1px solid #cfe0f5;border-radius:12px;overflow:hidden}.rt td{display:flex;justify-content:space-between;gap:12px;text-align:right}.rt td:before{content:attr(data-label);font-weight:700;color:var(--navy);text-align:left}}
 @media(max-width:600px){.fg,.info{grid-template-columns:1fr}.brand small{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* Registered Students Table Design */
+
+.rt-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin: 20px 0;
+}
+
+.rt {
+    width: 100%;
+    border-collapse: collapse !important;
+    border: 2px solid #0a2a66 !important;
+    background: #ffffff;
+}
+
+.rt th {
+    background: #0a2a66 !important;
+    color: #ffffff !important;
+    padding: 14px !important;
+    text-align: left;
+    border: 1px solid #ffffff !important;
+}
+
+.rt td {
+    padding: 13px !important;
+    text-align: left;
+    color: #1c2740;
+    border: 1px solid #b8c9df !important;
+}
+
+.rt tbody tr:nth-child(even) {
+    background: #e8f4ff !important;
+}
+
+.rt tbody tr:hover {
+    background: #d5eaff !important;
+}
+
