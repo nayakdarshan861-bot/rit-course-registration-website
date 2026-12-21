@@ -55,7 +55,42 @@ input,select,textarea{font:inherit;padding:10px 12px;border:2px solid #cfe0f5;bo
 .foot{background:var(--navy2);color:#c9d8f5;padding:40px 0 16px}.foot-g{display:grid;grid-template-columns:2fr 1fr 1.3fr;gap:28px}.foot h4{color:#ffd966;margin:0 0 10px}.foot a{display:block;color:#c9d8f5;text-decoration:none;padding:2px 0}.foot a:hover{color:#ffd966}.copy{text-align:center;border-top:1px solid rgba(255,255,255,.15);margin-top:24px;padding-top:14px;font-size:.85rem}
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}.reveal.show{opacity:1;transform:none}
 @media(max-width:900px){.burger{display:block}.menu{display:none;position:absolute;left:0;right:0;top:100%;background:var(--navy);flex-direction:column;align-items:stretch;padding:10px 4%}.menu.open{display:flex}.hero-in,.two,.detail,.foot-g{grid-template-columns:1fr}.hero{padding:56px 0}}
-@media(max-width:800px){.rt thead{display:none}.rt,.rt tbody,.rt tr,.rt td{display:block;width:100%}.rt tr{margin-bottom:12px;border:1px solid #cfe0f5;border-radius:12px;overflow:hidden}.rt td{display:flex;justify-content:space-between;gap:12px;text-align:right}.rt td:before{content:attr(data-label);font-weight:700;color:var(--navy);text-align:left}}
+
+@media(max-width:800px) {
+    .rt-wrap {
+        overflow-x: auto;
+    }
+
+    .rt {
+        display: table !important;
+        width: 100%;
+        min-width: 900px;
+    }
+
+    .rt thead {
+        display: table-header-group !important;
+    }
+
+    .rt tbody {
+        display: table-row-group !important;
+    }
+
+    .rt tr {
+        display: table-row !important;
+    }
+
+    .rt th,
+    .rt td {
+        display: table-cell !important;
+        border: 1px solid #0a2a66 !important;
+        text-align: left;
+    }
+
+    .rt td:before {
+        content: none !important;
+    }
+}
+
 @media(max-width:600px){.fg,.info{grid-template-columns:1fr}.brand small{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 
