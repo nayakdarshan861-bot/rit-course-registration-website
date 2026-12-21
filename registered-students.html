@@ -4,56 +4,91 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+
 <title>Registered Students | Rajeev Institute of Technology, Hassan</title>
+
 <link rel="stylesheet" href="style.css">
+
 </head>
+
 <body>
 
 <div id="site-header"></div>
 
 <main class="wrap">
-<section class="hero small">
-<h1>Registered Students</h1>
-<p>View course registration details.</p>
-</section>
 
-<section class="section">
-<div id="adminGate">Loading registered students...</div>
+    <section class="hero small">
+        <h1>Registered Students</h1>
+        <p>View course registration details.</p>
+    </section>
 
-<div id="adminArea" hidden>
-<input type="search" id="stuSearch" placeholder="Search by name or USN">
+    <section class="section">
 
-<select id="stuCourse">
-<option value="">All Courses</option>
-</select>
+        <div id="adminGate">
+            Loading registered students...
+        </div>
 
-<p id="stuCount"></p>
+        <div id="adminArea" hidden>
 
-<div class="table-wrap">
-<table>
-<thead>
-<tr>
-<th>No.</th><th>Name</th><th>USN</th>
-<th>Department</th><th>Semester</th>
-<th>Course</th><th>Mode</th>
-<th>Date</th><th>Status</th>
-</tr>
-</thead>
-<tbody id="stuBody"></tbody>
-</table>
-</div>
+            <h2>Registered Student Details</h2>
 
-<p id="noStu" hidden>No registered students found.</p>
-</div>
-</section>
+            <input
+                type="search"
+                id="stuSearch"
+                placeholder="Search by name or USN"
+            >
+
+            <select id="stuCourse">
+                <option value="">All Courses</option>
+            </select>
+
+            <p id="stuCount"></p>
+
+            <div class="rt-wrap">
+
+                <table class="rt">
+
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Name</th>
+                            <th>USN</th>
+                            <th>Department</th>
+                            <th>Semester</th>
+                            <th>Course</th>
+                            <th>Mode</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="stuBody">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p id="noStu" hidden>
+                No registered students found.
+            </p>
+
+        </div>
+
+    </section>
+
 </main>
 
 <div id="site-footer"></div>
 
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+
 <script src="config.js"></script>
+
 <script src="main.js"></script>
+
 <script src="admin.js"></script>
 
 </body>
